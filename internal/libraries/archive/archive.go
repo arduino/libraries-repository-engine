@@ -74,18 +74,28 @@ func New(repository *libraries.Repository, libraryMetadata *metadata.LibraryMeta
 // Create makes an archive file according to the data of the Archive object and updates the object with the size and
 // checksum for the resulting file.
 func (archive *Archive) Create() error {
-	err := os.MkdirAll(filepath.Dir(archive.Path), os.FileMode(0755))
-	if err != nil {
+	dir := filepath.Dir(archive.Path)
+	if err := os.MkdirAll(dir, os.FileMode(0755)); err != nil {
 		return err
 	}
 
-	if err := zip.Directory(archive.SourcePath, archive.RootName, archive.Path); err != nil {
-		os.Remove(archive.Path)
+	// Only the sync process may publish the archive. The zip command can outlive it.
+	tmpDir, err := os.MkdirTemp(dir, ".archive-*")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(tmpDir)
+
+	tmpPath := filepath.Join(tmpDir, filepath.Base(archive.Path))
+	if err := zip.Directory(archive.SourcePath, archive.RootName, tmpPath); err != nil {
 		return err
 	}
 
-	size, checksum, err := getSizeAndCalculateChecksum(archive.Path)
+	size, checksum, err := getSizeAndCalculateChecksum(tmpPath)
 	if err != nil {
+		return err
+	}
+	if err := os.Rename(tmpPath, archive.Path); err != nil {
 		return err
 	}
 	archive.Size = size
