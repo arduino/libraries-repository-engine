@@ -24,6 +24,7 @@
 package db
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -88,6 +89,22 @@ func TestSelectReleasesWithMajorVersionCoverageRoundRobinFairness(t *testing.T) 
 
 	selected := selectReleasesWithMajorVersionCoverage(releases, 5)
 	assert.Equal(t, []string{"3.9.0", "3.8.0", "2.9.0", "2.8.0", "1.0.0"}, versionsOf(selected))
+}
+
+func TestOutputLibraryIndexGitCommit(t *testing.T) {
+	testDB := DB{Libraries: []*Library{{Name: "FooLib"}}}
+	err := json.Unmarshal([]byte(`[
+		{"LibraryName":"FooLib","Version":"1.0.0","Size":1,"Checksum":"SHA-256:0"},
+		{"LibraryName":"FooLib","Version":"1.1.0","Size":1,"Checksum":"SHA-256:1","GitCommit":"8c55d05e7f71e5a488f40748a92b926ad6958a63"}
+	]`), &testDB.Releases)
+	assert.NoError(t, err)
+
+	index, err := testDB.OutputLibraryIndex(0)
+	assert.NoError(t, err)
+	data, err := json.Marshal(index)
+	assert.NoError(t, err)
+	assert.Contains(t, string(data), `"gitCommit":"8c55d05e7f71e5a488f40748a92b926ad6958a63"`)
+	assert.NotContains(t, string(data), `"gitCommit":""`)
 }
 
 func TestOutputLibraryIndexMaxVersionsPerLibraryKeepsOneReleasePerMajor(t *testing.T) {

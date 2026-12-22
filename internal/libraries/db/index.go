@@ -55,6 +55,7 @@ type indexLibrary struct {
 	ArchiveFileName  string             `json:"archiveFileName"`
 	Size             int64              `json:"size"`
 	Checksum         string             `json:"checksum"`
+	GitCommit        string             `json:"gitCommit,omitempty"`
 }
 
 type indexDependency struct {
@@ -109,6 +110,7 @@ func (db *DB) OutputLibraryIndex(maxVersionsPerLibrary int) (any, error) {
 				URL:              libraryRelease.URL,
 				Size:             libraryRelease.Size,
 				Checksum:         libraryRelease.Checksum,
+				GitCommit:        libraryRelease.GitCommit,
 				Repository:       lib.Repository,
 				ProvidesIncludes: libraryRelease.Includes,
 				Dependencies:     deps,
