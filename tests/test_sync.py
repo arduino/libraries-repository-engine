@@ -26,9 +26,38 @@ import math
 import pathlib
 import re
 import string
+import subprocess
+
+import pytest
 
 test_data_path = pathlib.Path(__file__).resolve().parent.joinpath("testdata")
 size_comparison_tolerance = 0.03  # Maximum allowed archive size difference ratio
+
+
+def test_sync_waits_before_loading_database(configuration, pytestconfig):
+    fcntl = pytest.importorskip("fcntl")
+    repos = configuration.path.parent / "repos.txt"
+    repos.touch()
+    executable = pathlib.Path(pytestconfig.rootdir).parent / "libraries-repository-engine"
+    database = configuration.data["LibrariesDB"]
+
+    # Simulate another sync publishing a release while this one waits.
+    with open(database + ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        process = subprocess.Popen([executable, "sync", "--config-file", configuration.path, repos])
+        try:
+            with pytest.raises(subprocess.TimeoutExpired):
+                process.wait(timeout=1)
+            golden = test_data_path / "test_sync" / "golden" / "db.json"
+            pathlib.Path(database).write_bytes(golden.read_bytes())
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            assert process.wait(timeout=10) == 0
+        finally:
+            process.kill()
+            process.wait()
+
+    with open(configuration.data["LibrariesIndex"], encoding="utf-8") as index:
+        assert json.load(index)["libraries"]
 
 
 def test_sync(configuration, run_command):
