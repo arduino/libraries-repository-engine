@@ -69,6 +69,7 @@ type Release struct {
 	ArchiveFileName string
 	Size            int64
 	Checksum        string
+	GitCommit       string `json:",omitempty"`
 	Includes        []string
 	Dependencies    []*Dependency
 	Log             string

@@ -256,6 +256,11 @@ func syncLibraryTaggedRelease(logger *log.Logger, repo *libraries.Repository, ta
 		releaseLog += formattedReport
 	}
 
+	head, err := repo.Repository.Head()
+	if err != nil {
+		return fmt.Errorf("error reading checked out commit: %s", err)
+	}
+
 	archiveData, err := archive.New(repo, library, config)
 	if err != nil {
 		return fmt.Errorf("error while configuring library release archive: %s", err)
@@ -265,6 +270,7 @@ func syncLibraryTaggedRelease(logger *log.Logger, repo *libraries.Repository, ta
 	}
 
 	release := db.FromLibraryToRelease(library)
+	release.GitCommit = head.Hash().String()
 	release.URL = archiveData.URL
 	release.ArchiveFileName = archiveData.FileName
 	release.Size = archiveData.Size

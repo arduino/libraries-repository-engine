@@ -14,6 +14,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.1.0.zip",
       "archiveFileName": "ArduinoCloudThing-1.1.0.zip",
+      "gitCommit": "35b989fdd74b91cfea8be0719c4d0b0e121f9786",
       "size": 105318,
       "checksum": "${checksum_placeholder}"
     },
@@ -31,6 +32,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.3.1.zip",
       "archiveFileName": "ArduinoCloudThing-1.3.1.zip",
+      "gitCommit": "f6b9828a20c0364a0b92c7b4164705d9f541f79c",
       "size": 222190,
       "checksum": "${checksum_placeholder}"
     },
@@ -48,6 +50,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.4.0.zip",
       "archiveFileName": "ArduinoCloudThing-1.4.0.zip",
+      "gitCommit": "6457f8211e64bbe77098c32dd448a09df97c9ae0",
       "size": 222064,
       "checksum": "${checksum_placeholder}"
     },
@@ -65,6 +68,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.4.1.zip",
       "archiveFileName": "ArduinoCloudThing-1.4.1.zip",
+      "gitCommit": "21d267e1f24cdfc86a4ac2680d67eeb7f1473b30",
       "size": 221686,
       "checksum": "${checksum_placeholder}"
     },
@@ -82,6 +86,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.5.0.zip",
       "archiveFileName": "ArduinoCloudThing-1.5.0.zip",
+      "gitCommit": "a433d5aae0270c350cd53d42c8432dfe896e3bff",
       "size": 234576,
       "checksum": "${checksum_placeholder}"
     },
@@ -99,6 +104,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.5.1.zip",
       "archiveFileName": "ArduinoCloudThing-1.5.1.zip",
+      "gitCommit": "7676992d3796952851026459be792fc6642c655a",
       "size": 235029,
       "checksum": "${checksum_placeholder}"
     },
@@ -116,6 +122,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.5.2.zip",
       "archiveFileName": "ArduinoCloudThing-1.5.2.zip",
+      "gitCommit": "93829341c4e555e996a77244d3ee709f0116c77a",
       "size": 235026,
       "checksum": "${checksum_placeholder}"
     },
@@ -133,6 +140,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.5.3.zip",
       "archiveFileName": "ArduinoCloudThing-1.5.3.zip",
+      "gitCommit": "38aa0cace46fa373a23bd80f5014530ac604e4b7",
       "size": 235034,
       "checksum": "${checksum_placeholder}"
     },
@@ -150,6 +158,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.5.4.zip",
       "archiveFileName": "ArduinoCloudThing-1.5.4.zip",
+      "gitCommit": "1434ac8a07b5e28a194eaea1782bd9d9136a564d",
       "size": 236072,
       "checksum": "${checksum_placeholder}"
     },
@@ -167,6 +176,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.6.0.zip",
       "archiveFileName": "ArduinoCloudThing-1.6.0.zip",
+      "gitCommit": "34aaabfb7004b826d3beb0fda9f826e43911a1e9",
       "size": 244091,
       "checksum": "${checksum_placeholder}"
     },
@@ -184,6 +194,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.6.1.zip",
       "archiveFileName": "ArduinoCloudThing-1.6.1.zip",
+      "gitCommit": "2ae6741c65ce59b1428a30b8e0257b237658bb66",
       "size": 244762,
       "checksum": "${checksum_placeholder}"
     },
@@ -201,6 +212,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.6.2.zip",
       "archiveFileName": "ArduinoCloudThing-1.6.2.zip",
+      "gitCommit": "cb5dda0443eaae19ab1254d048b9058a4c934428",
       "size": 244928,
       "checksum": "${checksum_placeholder}"
     },
@@ -218,6 +230,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.6.3.zip",
       "archiveFileName": "ArduinoCloudThing-1.6.3.zip",
+      "gitCommit": "79cbe300442e91f7cab6822d133cda9caa6780a7",
       "size": 242430,
       "checksum": "${checksum_placeholder}"
     },
@@ -235,6 +248,7 @@
       "repository": "https://github.com/arduino-libraries/ArduinoCloudThing.git",
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.6.4.zip",
       "archiveFileName": "ArduinoCloudThing-1.6.4.zip",
+      "gitCommit": "01ee18f96de02fac512c6ff871c26735dc569623",
       "size": 244979,
       "checksum": "${checksum_placeholder}"
     },
@@ -253,6 +267,7 @@
       "dependencies": [{ "name": "RTCZero" }],
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.6.5.zip",
       "archiveFileName": "ArduinoCloudThing-1.6.5.zip",
+      "gitCommit": "6886c7a106ffd45d581d8ba4559a3ba2133f58d7",
       "size": 244990,
       "checksum": "${checksum_placeholder}"
     },
@@ -271,6 +286,7 @@
       "dependencies": [{ "name": "RTCZero" }],
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.7.0.zip",
       "archiveFileName": "ArduinoCloudThing-1.7.0.zip",
+      "gitCommit": "439f9d079773800a6306c59450713e72b6d5d6d0",
       "size": 246815,
       "checksum": "${checksum_placeholder}"
     },
@@ -289,6 +305,7 @@
       "dependencies": [{ "name": "RTCZero" }],
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.7.1.zip",
       "archiveFileName": "ArduinoCloudThing-1.7.1.zip",
+      "gitCommit": "f5feaf40d77e7b3fa450fbf1c80288469ca5da25",
       "size": 246817,
       "checksum": "${checksum_placeholder}"
     },
@@ -307,6 +324,7 @@
       "dependencies": [{ "name": "RTCZero" }],
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.7.2.zip",
       "archiveFileName": "ArduinoCloudThing-1.7.2.zip",
+      "gitCommit": "9c8aa2322c25fed6dffacaa5fdacb2ba3a6ff152",
       "size": 246968,
       "checksum": "${checksum_placeholder}"
     },
@@ -325,6 +343,7 @@
       "dependencies": [{ "name": "RTCZero" }],
       "url": "${base_download_url}github.com/arduino-libraries/ArduinoCloudThing-1.7.3.zip",
       "archiveFileName": "ArduinoCloudThing-1.7.3.zip",
+      "gitCommit": "bb8fb1ca7504507f478a3688171c867993f1ff89",
       "size": 246899,
       "checksum": "${checksum_placeholder}"
     },
@@ -342,6 +361,7 @@
       "repository": "https://github.com/arduino-libraries/SpacebrewYun.git",
       "url": "${base_download_url}github.com/arduino-libraries/SpacebrewYun-1.0.0.zip",
       "archiveFileName": "SpacebrewYun-1.0.0.zip",
+      "gitCommit": "cf872004a2c4691df76ac17ebb5d48faaa6c9970",
       "size": 6245,
       "checksum": "${checksum_placeholder}"
     },
@@ -359,6 +379,7 @@
       "repository": "https://github.com/arduino-libraries/SpacebrewYun.git",
       "url": "${base_download_url}github.com/arduino-libraries/SpacebrewYun-1.0.1.zip",
       "archiveFileName": "SpacebrewYun-1.0.1.zip",
+      "gitCommit": "535c973dce2a3566a91c2b902c3f3b4f4a9666d6",
       "size": 12604,
       "checksum": "${checksum_placeholder}"
     },
@@ -377,6 +398,7 @@
       "dependencies": [{ "name": "Bridge" }],
       "url": "${base_download_url}github.com/arduino-libraries/SpacebrewYun-1.0.2.zip",
       "archiveFileName": "SpacebrewYun-1.0.2.zip",
+      "gitCommit": "8c55d05e7f71e5a488f40748a92b926ad6958a63",
       "size": 12606,
       "checksum": "${checksum_placeholder}"
     }
