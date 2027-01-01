@@ -86,3 +86,18 @@ func TestCreate(t *testing.T) {
 	assert.Greater(t, archiveObject.Size, int64(0))
 	assert.NotEmpty(t, archiveObject.Checksum)
 }
+
+func TestCreatePreservesExistingArchiveOnError(t *testing.T) {
+	dir := t.TempDir()
+	archive := Archive{
+		Path:       filepath.Join(dir, "SomeLibrary.zip"),
+		SourcePath: filepath.Join(dir, "missing"),
+		RootName:   "SomeLibrary",
+	}
+	require.NoError(t, os.WriteFile(archive.Path, []byte("previous archive"), 0644))
+
+	require.Error(t, archive.Create())
+	data, err := os.ReadFile(archive.Path)
+	require.NoError(t, err)
+	assert.Equal(t, "previous archive", string(data))
+}

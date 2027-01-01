@@ -41,6 +41,7 @@ import (
 	"github.com/arduino/libraries-repository-engine/internal/libraries/archive"
 	"github.com/arduino/libraries-repository-engine/internal/libraries/db"
 	"github.com/arduino/libraries-repository-engine/internal/libraries/gitutils"
+	"github.com/go-git/go-billy/v5/osfs"
 	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/spf13/cobra"
 	semver "go.bug.st/relaxed-semver"
@@ -80,6 +81,20 @@ func syncLibraries(reposFile string) {
 	if feedback.LogError(err) {
 		os.Exit(1)
 	}
+
+	// Lock before loading the DB so a waiting sync sees releases already archived.
+	// Keep the lock file in place so all waiters lock the same file.
+	dir, name := filepath.Split(config.LibrariesDB)
+	lock, err := osfs.New(dir).OpenFile(name+".lock", os.O_CREATE|os.O_RDWR, 0666)
+	if feedback.LogError(err) {
+		os.Exit(1)
+	}
+	defer lock.Close()
+	if err := lock.Lock(); err != nil {
+		feedback.Errorf("locking %s: %s", config.LibrariesDB, err)
+		os.Exit(1)
+	}
+	defer lock.Unlock()
 
 	libraryDb := db.Init(config.LibrariesDB)
 
